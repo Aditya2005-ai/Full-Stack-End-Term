@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+:root {
+  --bg-obsidian: #07090E;
+  --surface-glass: rgba(14, 17, 24, 0.72);
+  --surface-border: rgba(232, 184, 120, 0.18);
+  --accent-gold: #E8B878;
+  --accent-emerald: #4ADE80;
+  --accent-teal: #2DD4BF;
+  --mist-warm: #EAD0B8;
+  --mist-soft: #F6E6D6;
+  --text-primary: #F6EFE6;
+  --text-muted: #9C968E;
+  --danger: #EF4444;
+  color-scheme: dark;
+}
+
+html {
+  background-color: #07090E;
+  color: #F6EFE6;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: #07090E;
+  color: #F6EFE6;
+  font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Native <dialog> containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(7, 9, 14, 0.8);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* CSS Scroll-Driven Top Progress Hairline */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes aerie-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-film-progress {
+      transform-origin: 0 50%;
+      animation: aerie-scroll-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07090E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(232, 184, 120, 0.22);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
